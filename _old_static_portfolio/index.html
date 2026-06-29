@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="S Sudeeksha — B.Tech student in Electrical &amp; Computer Science Engineering at VIT Vellore. Portfolio showcasing projects, skills, and achievements.">
+    <title>S Sudeeksha — Magazine Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ======== WELCOME GATEWAY MODAL ======== -->
+    <div id="welcomeGate" class="gate-overlay">
+        <div class="gate-card animate-on-scroll is-visible">
+            <div class="gate-card__header">
+                <span class="gate-card__edition">Portfolio Access Gateway</span>
+                <h2 class="gate-card__title">S. Sudeeksha</h2>
+                <p class="gate-card__subtitle">Please introduce yourself to review the work timeline, projects, and certifications.</p>
+            </div>
+            <form id="welcomeForm" class="form-editorial">
+                <div class="form-group-editorial">
+                    <input type="text" id="visitorName" class="form-input-editorial" placeholder=" " required autocomplete="name">
+                    <label for="visitorName" class="form-label-editorial">Your Name</label>
+                </div>
+                <div class="form-group-editorial" style="border-bottom: none; margin-top: 15px;">
+                    <label for="visitorRelation" class="form-label-editorial-select">Association / Relationship</label>
+                    <select id="visitorRelation" class="form-select-editorial" required>
+                        <option value="" disabled selected>Select relationship...</option>
+                        <option value="Recruiter">Recruiter / Talent Acquisition</option>
+                        <option value="Interviewer">Interviewer / Engineering Lead</option>
+                        <option value="Peer">VIT Classmate / Academic Peer</option>
+                        <option value="Faculty">VIT Professor / Faculty Mentor</option>
+                        <option value="Friend">Friend / Family</option>
+                        <option value="Other">Other visitor</option>
+                    </select>
+                </div>
+                <button type="submit" class="form-btn-editorial" style="margin-top: 25px; width: 100%;">
+                    <span>Enter Portfolio</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======== ADMIN DASHBOARD LOGS OVERLAY ======== -->
+    <div id="adminPanel" class="admin-overlay hidden">
+        <div class="admin-card">
+            <!-- Close Button -->
+            <button id="adminCloseBtn" class="admin-close-btn" aria-label="Close Admin Dashboard">×</button>
+
+            <!-- Login View -->
+            <div id="adminLoginView" class="admin-subview">
+                <h3 class="admin-card__title">Admin Authentication</h3>
+                <p class="admin-card__subtitle">Enter passcode to check logged visitor records.</p>
+                <form id="adminLoginForm" class="form-editorial">
+                    <div class="form-group-editorial">
+                        <input type="password" id="adminPassword" class="form-input-editorial" placeholder=" " required
+                            autocomplete="current-password">
+                        <label for="adminPassword" class="form-label-editorial">Passcode</label>
+                    </div>
+                    <button type="submit" class="form-btn-editorial" style="margin-top: 20px; width: 100%;">Verify
+                        Passcode</button>
+                    <p id="adminLoginError" class="admin-error-msg hidden">Invalid credentials. Please try again.</p>
+                </form>
+            </div>
+
+            <!-- Logs Table View -->
+            <div id="adminLogsView" class="admin-subview hidden">
+                <div class="admin-logs-header">
+                    <h3 class="admin-card__title">Visitor Traffic Log</h3>
+                    <button id="adminClearBtn" class="form-btn-editorial form-btn-editorial--danger">Clear Data</button>
+                </div>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Association</th>
+                                <th>Date/Time</th>
+                                <th>Metadata (IP & Browser)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminLogsTableBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======== BACKGROUND ELEMENTS ======== -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="hero__particles" id="particles"></div>
+
+    <!-- ======== MAGAZINE NAVIGATION HEADER ======== -->
+    <nav class="nav" id="navbar">
+        <a href="#cover" class="nav__logo" id="navLogo">
+            S<span>.</span>Sudeeksha
+        </a>
+        <ul class="nav__links" id="navLinks">
+            <li><a class="nav__link" href="#about">About</a></li>
+            <li><a class="nav__link" href="#education">Education</a></li>
+            <li><a class="nav__link" href="#skills">Skills</a></li>
+            <li><a class="nav__link" href="#projects">Projects</a></li>
+            <li><a class="nav__link" href="#achievements">Achievements</a></li>
+            <li><a class="nav__link" href="#contact">Contact</a></li>
+            <li><a class="nav__link nav__link--resume" href="#" id="resumeBtn">Resume</a></li>
+        </ul>
+    </nav>
+
+    <!-- ======== MAIN MAGAZINE LAYOUT ======== -->
+    <main class="magazine-layout">
+        <div class="magazine-scroll-container">
+
+            <!-- 1. COVER PAGE -->
+            <section id="cover" class="magazine-page cover-page">
+                <div class="page-content">
+                    <div class="cover-header parallax-fg">
+                        <span class="cover-header__volume">Issue 01 // 2026</span>
+                        <h1 class="cover-header__title">ECSE Chronicles</h1>
+                    </div>
+
+                    <div class="cover-body parallax-fg">
+                        <!-- Editorial SVG Graphic -->
+                        <svg class="cover-body__graphic parallax-bg" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="20" y="20" width="60" height="60" rx="10"></rect>
+                            <path d="M50 20v60"></path>
+                            <path d="M20 50h60"></path>
+                            <circle cx="50" cy="50" r="15" fill="#16161c" stroke="currentColor"
+                                stroke-width="2"></circle>
+                            <path d="M45 45l10 10"></path>
+                            <path d="M55 45l-10 10"></path>
+                        </svg>
+                        <h2 class="cover-body__name">S Sudeeksha</h2>
+                        <div class="cover-body__tagline">
+                            I build <span id="typingText"></span><span
+                                class="cover-body__typing-cursor">|</span>
+                        </div>
+                    </div>
+
+                    <div class="cover-footer">
+                        <span class="cover-footer__item">B.Tech VIT Vellore</span>
+                        <a href="#about" class="cover-footer__btn" id="openBookBtn">
+                            <span>Explore Portfolio</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. ABOUT ME PAGE -->
+            <section id="about" class="magazine-page about-page">
+                <div class="page-bg-number parallax-bg">01</div>
+                <div class="page-content">
+                    <div class="page-header parallax-fg">
+                        <span class="page-header__issue">Issue 01</span>
+                        <span class="page-header__section">01 — About Me</span>
+                    </div>
+
+                    <div class="about-grid parallax-fg">
+                        <h2 class="editorial-title">The Mind Behind The <span
+                                class="gradient-text">System</span>.</h2>
+                        <p class="about-text drop-cap">
+                            I am S Sudeeksha, a B.Tech student in Electrical &amp; Computer Science Engineering
+                            at VIT Vellore (2024–2028). I focus heavily on hardware-software co-design,
+                            exploring how computational logic interfaces with physical systems.
+                        </p>
+                        <p class="about-text">
+                            My goal is to leverage CS fundamentals to optimize electrical system automation and
+                            smart grid technologies. I enjoy building responsive frontends, designing databases,
+                            and competitive programming.
+                        </p>
+                        <div class="about-info-editorial">
+                            <div class="about-info-item">
+                                <span class="about-info-label">Name</span>
+                                <span class="about-info-value">S Sudeeksha</span>
+                            </div>
+                            <div class="about-info-item">
+                                <span class="about-info-label">Email</span>
+                                <span class="about-info-value">sudeekshavit@gmail.com</span>
+                            </div>
+                            <div class="about-info-item">
+                                <span class="about-info-label">Current Institute</span>
+                                <span class="about-info-value">VIT Vellore</span>
+                            </div>
+                            <div class="about-info-item">
+                                <span class="about-info-label">Status</span>
+                                <span class="about-info-value status--available">Open to opportunities</span>
+                            </div>
+                        </div>
+                        <div class="about-socials-editorial">
+                            <span class="about-info-label">Profiles</span>
+                            <div class="about-social-links">
+                                <a href="https://github.com/sudeekshavit" target="_blank" class="about-social-link">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                    GitHub
+                                </a>
+                                <a href="https://linkedin.com/in/sudeekshavit" target="_blank" class="about-social-link">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                                    LinkedIn
+                                </a>
+                                <a href="https://leetcode.com/sudeekshavit" target="_blank" class="about-social-link">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                    LeetCode
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="page-footer">
+                        <span class="page-footer__brand">ECSE Chronicles</span>
+                        <span class="page-footer__number">PAGE 01</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. EDUCATION & EXPERIENCE PAGE -->
+            <section id="education" class="magazine-page education-page">
+                <div class="page-bg-number parallax-bg">02</div>
+                <div class="page-content">
+                    <div class="page-header parallax-fg">
+                        <span class="page-header__issue">Issue 01</span>
+                        <span class="page-header__section">02 — Education &amp; Activities</span>
+                    </div>
+
+                    <div class="timeline-editorial parallax-fg">
+                        <h2 class="editorial-title">Academic &amp; Co-Curricular <span class="gradient-text">Timeline</span>.</h2>
+
+                        <div class="timeline-card-editorial">
+                            <span class="timeline-date-editorial">2024 — 2028 (Expected)</span>
+                            <h3 class="timeline-role-editorial">B.Tech in Electrical &amp; CS Engineering</h3>
+                            <span class="timeline-company-editorial">Vellore Institute of Technology (VIT), Vellore</span>
+                            <ul class="timeline-list-editorial">
+                                <li>Focus: Hardware-software co-design &amp; smart grid computing.</li>
+                                <li>Relevant coursework: DSA, Digital Logic, Network Theory, OOP.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-card-editorial">
+                            <span class="timeline-date-editorial">2024 — Present</span>
+                            <h3 class="timeline-role-editorial">Technical Core Committee Member</h3>
+                            <span class="timeline-company-editorial">IEEE Student Branch &amp; Robotics Club, VIT Vellore</span>
+                            <ul class="timeline-list-editorial">
+                                <li>Co-designing embedded logic systems and implementing microcontroller automation.</li>
+                                <li>Organized and facilitated multiple coding and engineering workshops on campus.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-card-editorial">
+                            <span class="timeline-date-editorial">2022 — 2024</span>
+                            <h3 class="timeline-role-editorial">Higher Secondary (PCM)</h3>
+                            <span class="timeline-company-editorial">Maharishi Int. School, Chennai (FIITJEE Program)</span>
+                            <ul class="timeline-list-editorial">
+                                <li>Physics, Chemistry, Math &amp; competitive exam training.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-card-editorial">
+                            <span class="timeline-date-editorial">2012 — 2022</span>
+                            <h3 class="timeline-role-editorial">Secondary Education</h3>
+                            <span class="timeline-company-editorial">Kendriya Vidyalaya, Tiruvannamalai</span>
+                            <ul class="timeline-list-editorial">
+                                <li>Strong foundation, top percentile academic performance.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="page-footer">
+                        <span class="page-footer__brand">ECSE Chronicles</span>
+                        <span class="page-footer__number">PAGE 02</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. SKILLS PAGE -->
+            <section id="skills" class="magazine-page skills-page">
+                <div class="page-bg-number parallax-bg">03</div>
+                <div class="page-content">
+                    <div class="page-header parallax-fg">
+                        <span class="page-header__issue">Issue 01</span>
+                        <span class="page-header__section">03 — Skills</span>
+                    </div>
+
+                    <div class="skills-grid-editorial parallax-fg">
+                        <div class="skills-card-editorial">
+                            <h3 class="skills-title-editorial">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                </svg>
+                                Programming
+                            </h3>
+                            <div class="skills-tags-editorial">
+                                <span class="skill-tag-editorial skill-tag-editorial--highlight">Python</span>
+                                <span class="skill-tag-editorial">SQL</span>
+                                <span class="skill-tag-editorial">C++</span>
+                                <span class="skill-tag-editorial">JavaScript</span>
+                            </div>
+                            <span class="skill-note-editorial">Python: Proficient | SQL: Intermediate</span>
+                        </div>
+
+                        <div class="skills-card-editorial">
+                            <h3 class="skills-title-editorial">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                                </svg>
+                                Web Dev
+                            </h3>
+                            <div class="skills-tags-editorial">
+                                <span class="skill-tag-editorial">HTML5</span>
+                                <span class="skill-tag-editorial">CSS3</span>
+                                <span class="skill-tag-editorial">Bootstrap</span>
+                                <span class="skill-tag-editorial">React (Basics)</span>
+                            </div>
+                        </div>
+
+                        <div class="skills-card-editorial">
+                            <h3 class="skills-title-editorial">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                                </svg>
+                                Tools &amp; Software
+                            </h3>
+                            <div class="skills-tags-editorial">
+                                <span class="skill-tag-editorial">MATLAB</span>
+                                <span class="skill-tag-editorial">RStudio</span>
+                                <span class="skill-tag-editorial">MS Excel</span>
+                                <span class="skill-tag-editorial">Oracle DB</span>
+                            </div>
+                        </div>
+
+                        <div class="skills-card-editorial">
+                            <h3 class="skills-title-editorial">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                    <path d="M2 17l10 5 10-5"></path>
+                                    <path d="M2 12l10 5 10-5"></path>
+                                </svg>
+                                Core
+                            </h3>
+                            <div class="skills-tags-editorial">
+                                <span class="skill-tag-editorial">RDBMS</span>
+                                <span class="skill-tag-editorial">Logic Design</span>
+                                <span class="skill-tag-editorial">SDLC</span>
+                                <span class="skill-tag-editorial">Data Viz</span>
+                            </div>
+                        </div>
+
+                        <!-- Core Coursework Wide Card -->
+                        <div class="skills-card-editorial skills-card-editorial--wide" style="grid-column: span 2;">
+                            <h3 class="skills-title-editorial">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                                Academic Specializations &amp; Coursework
+                            </h3>
+                            <div class="skills-tags-editorial">
+                                <span class="skill-tag-editorial">Data Structures &amp; Algorithms</span>
+                                <span class="skill-tag-editorial">Embedded Systems</span>
+                                <span class="skill-tag-editorial font-serif">Digital Logic Design</span>
+                                <span class="skill-tag-editorial">Microprocessors &amp; Microcontrollers</span>
+                                <span class="skill-tag-editorial">Database Management Systems</span>
+                                <span class="skill-tag-editorial">Object Oriented Programming</span>
+                                <span class="skill-tag-editorial">Network Theory</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="page-footer">
+                        <span class="page-footer__brand">ECSE Chronicles</span>
+                        <span class="page-footer__number">PAGE 03</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. PROJECTS PAGE -->
+            <section id="projects" class="magazine-page projects-page">
+                <div class="page-bg-number parallax-bg">04</div>
+                <div class="page-content">
+                    <div class="page-header parallax-fg">
+                        <span class="page-header__issue">Issue 01</span>
+                        <span class="page-header__section">04 — Projects</span>
+                    </div>
+
+                    <div class="projects-editorial parallax-fg">
+                        <h2 class="editorial-title">Engineered <span class="gradient-text">Feats</span>.</h2>
+
+                        <div class="project-card-editorial">
+                            <div class="project-meta-editorial">
+                                <span class="project-cat-editorial">Hardware-Software Co-Design</span>
+                                <a href="https://github.com/sudeekshavit/smart-grid-iot" class="project-link-editorial" aria-label="Github link" target="_blank">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path
+                                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                                        </path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <h3 class="project-title-editorial">IoT Smart Grid Monitor</h3>
+                            <p class="project-desc-editorial">A hardware-software co-design using Raspberry Pi and Python to monitor smart grid distribution, communication via MQTT protocol, and web dashboard visualization.</p>
+                            <div class="project-tags-editorial">
+                                <span>Raspberry Pi</span>
+                                <span>Python</span>
+                                <span>MQTT</span>
+                                <span>Data Viz</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card-editorial">
+                            <div class="project-meta-editorial">
+                                <span class="project-cat-editorial">Full Stack Desktop</span>
+                                <a href="https://github.com/sudeekshavit/student-crud" class="project-link-editorial" aria-label="Github link" target="_blank">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path
+                                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                                        </path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <h3 class="project-title-editorial">Student CRUD System</h3>
+                            <p class="project-desc-editorial">Full-stack desktop records administration in Python and MySQL, with SQL injection protection, transaction controls, and robust error-handling blocks.</p>
+                            <div class="project-tags-editorial">
+                                <span>Python</span>
+                                <span>MySQL</span>
+                                <span>Tkinter</span>
+                                <span>Database Security</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card-editorial">
+                            <div class="project-meta-editorial">
+                                <span class="project-cat-editorial">Frontend Interface</span>
+                                <a href="https://github.com/sudeekshavit/ecommerce-prototype" class="project-link-editorial" aria-label="Web link" target="_blank">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path
+                                            d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3">
+                                        </path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <h3 class="project-title-editorial">E-commerce Prototype</h3>
+                            <p class="project-desc-editorial">Responsive digital marketplace built in HTML5/CSS3/JS, with live cart filter features, interactive carousels, and asset size optimizations.</p>
+                            <div class="project-tags-editorial">
+                                <span>HTML5/CSS3</span>
+                                <span>Vanilla JS</span>
+                                <span>Responsive design</span>
+                                <span>UI/UX</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card-editorial">
+                            <div class="project-meta-editorial">
+                                <span class="project-cat-editorial">Data Analytics</span>
+                            </div>
+                            <h3 class="project-title-editorial">Sales Analytics Dashboard</h3>
+                            <p class="project-desc-editorial">Processed large transaction datasets using Microsoft Excel formulas (VLOOKUP, Index-Match, Pivot Tables) to visualize margins.</p>
+                            <div class="project-tags-editorial">
+                                <span>MS Excel</span>
+                                <span>Data Viz</span>
+                                <span>VLOOKUP</span>
+                                <span>Business Intelligence</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="page-footer">
+                        <span class="page-footer__brand">ECSE Chronicles</span>
+                        <span class="page-footer__number">PAGE 04</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. ACHIEVEMENTS PAGE -->
+            <section id="achievements" class="magazine-page achievements-page">
+                <div class="page-bg-number parallax-bg">05</div>
+                <div class="page-content">
+                    <div class="page-header parallax-fg">
+                        <span class="page-header__issue">Issue 01</span>
+                        <span class="page-header__section">05 — Laurels</span>
+                    </div>
+
+                    <div class="achievements-editorial parallax-fg">
+                        <div class="achievement-card-editorial">
+                            <div class="achievement-icon-editorial">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="12" cy="8" r="7"></circle>
+                                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                                </svg>
+                            </div>
+                            <h3 class="achievement-title-editorial">Certified Python Dev</h3>
+                            <p class="achievement-desc-editorial">Mastered decorators, generators, &amp; structures via 40+ hours Udemy course.</p>
+                        </div>
+
+                        <div class="achievement-card-editorial">
+                            <div class="achievement-icon-editorial">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="achievement-title-editorial">DSA Workshop</h3>
+                            <p class="achievement-desc-editorial">Intensive 2-day deep dive into arrays, lists, &amp; tree traversal structures.</p>
+                        </div>
+
+                        <div class="achievement-card-editorial">
+                            <div class="achievement-icon-editorial">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                                    <polyline points="16 7 22 7 22 13"></polyline>
+                                </svg>
+                            </div>
+                            <h3 class="achievement-title-editorial">Competitive CP</h3>
+                            <p class="achievement-desc-editorial">Solved 150+ logic/math problems on HackerRank and Programiz.</p>
+                        </div>
+
+                        <div class="achievement-card-editorial">
+                            <div class="achievement-icon-editorial">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="achievement-title-editorial">Academic Honor</h3>
+                            <p class="achievement-desc-editorial">Consistently recognized in Math and CS throughout schooling.</p>
+                        </div>
+                    </div>
+
+                    <div class="page-footer">
+                        <span class="page-footer__brand">ECSE Chronicles</span>
+                        <span class="page-footer__number">PAGE 05</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. CONTACT PAGE -->
+            <section id="contact" class="magazine-page contact-page">
+                <div class="page-bg-number parallax-bg">06</div>
+                <div class="page-content">
+                    <div class="page-header parallax-fg">
+                        <span class="page-header__issue">Issue 01</span>
+                        <span class="page-header__section">06 — Contact</span>
+                    </div>
+
+                    <div class="contact-editorial parallax-fg">
+                        <h2 class="editorial-title">Get In <span class="gradient-text">Touch</span>.</h2>
+
+                        <div class="contact-cards-editorial">
+                            <div class="contact-card-editorial">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <div>
+                                    <span class="contact-card-label">Email</span>
+                                    <a href="mailto:sudeekshavit@gmail.com" class="contact-card-value">sudeekshavit@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="contact-card-editorial">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                <div>
+                                    <span class="contact-card-label">Phone</span>
+                                    <a href="tel:+919444406909" class="contact-card-value">+91 9444406909</a>
+                                </div>
+                            </div>
+                            <div class="contact-card-editorial">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                                <div>
+                                    <span class="contact-card-label">LinkedIn</span>
+                                    <a href="https://linkedin.com/in/sudeekshavit" target="_blank" class="contact-card-value">linkedin.com/in/sudeekshavit</a>
+                                </div>
+                            </div>
+                            <div class="contact-card-editorial">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                <div>
+                                    <span class="contact-card-label">GitHub</span>
+                                    <a href="https://github.com/sudeekshavit" target="_blank" class="contact-card-value">github.com/sudeekshavit</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form class="form-editorial" id="contactForm">
+                            <div class="form-group-editorial">
+                                <input type="text" id="formName" class="form-input-editorial" placeholder=" "
+                                    required>
+                                <label for="formName" class="form-label-editorial">Your Name</label>
+                            </div>
+                            <div class="form-group-editorial">
+                                <input type="email" id="formEmail" class="form-input-editorial" placeholder=" "
+                                    required>
+                                <label for="formEmail" class="form-label-editorial">Your Email</label>
+                            </div>
+                            <div class="form-group-editorial">
+                                <textarea id="formMessage" class="form-input-editorial" placeholder=" " rows="3"
+                                    required></textarea>
+                                <label for="formMessage" class="form-label-editorial">Your Message</label>
+                            </div>
+                            <button type="submit" class="form-btn-editorial" id="submitBtn">
+                                <span>Send Inquiry</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="page-footer">
+                        <span class="page-footer__brand">ECSE Chronicles</span>
+                        <span class="page-footer__number">PAGE 06</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. BACK COVER PAGE -->
+            <section id="back-cover" class="magazine-page back-cover-page">
+                <div class="page-content">
+                    <div class="back-cover-body">
+                        <h2 class="back-cover-logo">S<span>.</span>Sudeeksha</h2>
+                        <p class="back-cover-thanks">Thank you for reading.</p>
+                        <div class="back-cover-details">
+                            <p>Electrical &amp; Computer Science Student</p>
+                            <p>VIT Vellore, India</p>
+                            <p>Issue 01 • Portfolio Edition</p>
+                        </div>
+                    </div>
+
+                    <div class="back-cover-credits">
+                        <p>
+                            © 2026 S Sudeeksha. Design Inspired by Print Magazines.
+                            <button id="adminTriggerBtn" class="admin-trigger-btn" aria-label="Admin Dashboard"
+                                title="Admin Dashboard">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </button>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
